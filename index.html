@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudentFix helps students solve everyday academic challenges.">
+  <title>StudentFix | Student Problems & Solutions</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#home" class="logo">🎓 Student<span>Fix</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#problems">Problems</a>
+      <a href="#planner">Study Planner</a>
+      <a href="#motivation">Motivation</a>
+    </nav>
+
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="tag">✨ Your Student Life Companion</span>
+        <h1>Make Student Life <span>Better & Easier!</span></h1>
+        <p>
+          Facing student life challenges? Don't worry!
+          Discover everyday problems and find smart,
+          practical solutions to become a better student.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#problems" class="btn primary">Explore Problems →</a>
+          <a href="#planner" class="btn secondary">Create Study Plan</a>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>06+</strong><small>Common Problems</small></div>
+          <div><strong>24/7</strong><small>Learning Support</small></div>
+          <div><strong>100%</strong><small>Student Focused</small></div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="floating-card">📚 Study Smart!</div>
+        <div class="hero-illustration">👩‍🎓</div>
+        <div class="floating-card bottom-card">⭐ You Can Do It!</div>
+      </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems-section section" id="problems">
+      <div class="section-heading">
+        <span class="tag">STUDENT CHALLENGES</span>
+        <h2>What Problem Are You <span>Facing?</span></h2>
+        <p>Explore common student problems and discover how to overcome them.</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput"
+          placeholder="🔍 Search student problems...">
+        <select id="categoryFilter" aria-label="Filter problems">
+          <option value="all">All Problems</option>
+          <option value="study">Study</option>
+          <option value="mental">Mental Wellness</option>
+          <option value="habits">Daily Habits</option>
+        </select>
+      </div>
+
+      <div class="problem-grid" id="problemGrid">
+        <!-- Cards are created dynamically by JavaScript -->
+      </div>
+      <p class="empty-message" id="emptyMessage" hidden>
+        No matching problems found. Try another search.
+      </p>
+    </section>
+
+    <!-- Study Planner -->
+    <section class="planner-section section" id="planner">
+      <div class="section-heading">
+        <span class="tag">PLAN YOUR SUCCESS</span>
+        <h2>Your Personal <span>Study Planner</span></h2>
+        <p>Organize your tasks and make your day productive.</p>
+      </div>
+
+      <div class="planner-card">
+        <div class="planner-form">
+          <input type="text" id="taskInput"
+            placeholder="Enter your study task...">
+          <input type="date" id="taskDate" aria-label="Task deadline">
+          <button class="btn primary" id="addTaskBtn">+ Add Task</button>
+        </div>
+
+        <div class="task-header">
+          <h3>My Daily Tasks</h3>
+          <span id="taskCount">0 tasks remaining</span>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+        <button class="clear-btn" id="clearCompleted">
+          Clear Completed Tasks
+        </button>
+      </div>
+    </section>
+
+    <!-- Motivation Section -->
+    <section class="motivation-section section" id="motivation">
+      <div class="motivation-card">
+        <span class="tag">DAILY INSPIRATION</span>
+        <h2>Believe in Yourself! 🌟</h2>
+        <p id="quoteText">
+          "Success is the sum of small efforts repeated day in and day out."
+        </p>
+        <button class="btn primary" id="quoteBtn">
+          New Motivation ✨
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Problem Details Modal -->
+  <div class="modal" id="problemModal" role="dialog"
+       aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+      <span class="tag">PROBLEM & SOLUTION</span>
+      <div id="modalIcon" class="modal-icon">📚</div>
+      <h2 id="modalTitle"></h2>
+      <h3>What is the problem?</h3>
+      <p id="modalDescription"></p>
+      <h3>How can you solve it?</h3>
+      <ul id="modalSolutions"></ul>
+      <button class="btn primary" id="modalDone">Got It! ✓</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <h2>🎓 StudentFix</h2>
+    <p>Every Student Problem Has a Solution.</p>
+    <p class="copyright">© 2026 StudentFix. Made with ❤️ for Students.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
